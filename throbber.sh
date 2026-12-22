@@ -604,7 +604,7 @@ case $1 in
             do_stepchar
         done
         ;;
-    kitt|cylon) # K.I.T.T/cylon scanner on black bg. Loops forever. 1 line by default. # $2 = "full" for fullscreen mode
+    kitt|cylon) # K.I.T.T/cylon scanner on black bg. Loops forever. 1 line by default. # $2 = "full" for fullscreen mode.
         # orig reference: https://www.youtube.com/watch?v=usui7ECHPNQ (5m20)
         #   * 8 elements
         #   * brightens over ~3 frames
@@ -616,7 +616,10 @@ case $1 in
         if [ "$2" == "full" ] ; then
             tput cup 0 0 # move to top of the screen
             tput ed # clear screen (does ed mean "erase display"?)
-            tput cud $(($(tput lines)*3/4)) # move to 3/4 of the way down
+            case $1 in
+                kitt) tput cud $(($(tput lines)*3/4)) ;; # KITT is at the bottom of the screen (3/4 of the way down)
+                cylon)tput cud $(($(tput lines)*1/4)) ;; # cylons are at the top
+            esac
             exithint="fromfull" # hint to the ctrl_c function
         else
             tput el     # erase line (makes it black as per setab 7)
@@ -646,7 +649,7 @@ case $1 in
             uniprop) declare -n spin=uprop ;;
             asciiprop|prop|*) declare -n spin=aprop ;;
         esac
-        delay=0.25 # complate spin per second 
+        delay=0.25 # 180degree per second 
         while true ; do
             do_stepchar 
         done
@@ -770,6 +773,8 @@ If \"ALARM\" is given as ARG1 then the delay is controlled by external SIGALRM
     a threshold is reached (eg: marquee, tally <num>, countdown) 
         example usage  : $0 ALARM tally 
         then seperately: killall -s ALRM $0
+            combined in one line (unavoidable shell noise this way though)
+                throbber.sh ALARM tally & find ~/.ssh -type f -print0 | xargs -0 md5sum | while read line ; do killall -s ALRM throbber.sh ; done && killall throbber.sh
 
 \$1 (required) indicates the type of throbber.
 \$2 (optional) and any further params are throbber-specific
