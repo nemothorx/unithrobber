@@ -150,8 +150,13 @@ declare -a segmented=( "🯰 " "🯱 " "🯲 " "🯳 " "🯴 " "🯵 " "🯶 " "
 
 # tally marks
 # note: I'm using the "logically correct" glyphs for counting rod numerals for
-# 1-4 even though they dont match the look correctly, unless they do for you.
+# 1-4 even though they dont match the look correctly, unless they do for you
 # Who even knows. See the unicode-tally-rant.md file for more details.
+#   tl;dr:  macOS renders the "Counting rod unit digit" glyphs and 
+#           "counting rod tens digit" glyphs reversed, compared to 
+#           the unicode submission.
+#           However, the macOS way looks "correct" compared to the 
+#           "tally mark five" glyph. 
 declare -a tally=( "𝍠 " "𝍡 " "𝍢 " "𝍣 " "𝍸 " )
 # Ideographic tally marks are complete and consistent in my testing
 declare -a ideographic=( "𝍲 " "𝍳 " "𝍴 " "𝍵 " "𝍶 " )
